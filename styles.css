@@ -1,0 +1,190 @@
+@font-face {
+  font-family: "Site Icons";
+  src: url("assets/fa-solid-900.woff2") format("woff2");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Site Brands";
+  src: url("assets/fa-brands-400.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+  --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --site-muted: #57606a;
+  --site-rule: #d8dee4;
+  --site-link: #005fcc;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --site-muted: #a6b2bf;
+  --site-rule: #30363d;
+  --site-link: #79b8ff;
+}
+
+html { font-family: var(--site-font); scroll-behavior: auto; }
+body.page-wrapper { margin-top: 0; }
+.dark body { color: #c9d1d9; background: #0d1117; }
+h1, h2, h3, .navbar-light { font-family: var(--site-font); }
+a, .dark a { color: var(--site-link); transition: none; }
+.dark a:not(.btn):is(:hover, :focus) { color: var(--site-link); }
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--site-link) !important;
+  outline-offset: 4px;
+}
+
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: fixed;
+  top: .4rem;
+  left: .5rem;
+  z-index: 1040;
+  padding: .45rem .75rem;
+  background: #fff;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+.dark .skip-link { background: #161b22; }
+
+.page-header { position: sticky; top: 0; z-index: 1030; }
+.navbar .navbar-brand { font-size: .91rem; }
+.dark .navbar .navbar-brand:is(:hover, :focus) { color: #c9d1d9; }
+#navbar-main .main-menu-item .nav-link { color: var(--site-muted); }
+#navbar-main .main-menu-item .nav-link[aria-current="location"] { font-weight: 650; color: inherit; }
+#navbar-main .main-menu-item .nav-link:is(:hover, :focus-visible) { color: var(--site-link); }
+.navbar ul.nav-icons { align-items: center; padding-block: 0; }
+.navbar .nav-icons .nav-link {
+  display: flex;
+  min-width: 1.45rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.icon::before {
+  display: inline-block;
+  font: 1em/1 "Site Icons";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: auto;
+}
+
+.icon-github::before, .icon-linkedin::before { font-family: "Site Brands"; }
+.icon-github::before { content: "\f09b"; }
+.icon-linkedin::before { content: "\f08c"; }
+.icon-envelope::before { content: "\f0e0"; }
+.icon-graduation::before { content: "\f19d"; }
+.icon-bars::before { content: "\f0c9"; }
+.icon-moon::before { content: "\f186"; }
+
+.theme-dropdown { margin: 0; line-height: 1.25; }
+.theme-dropdown > summary {
+  padding: .3rem !important;
+  cursor: pointer;
+  list-style: none;
+}
+.theme-dropdown > summary::-webkit-details-marker { display: none; }
+.theme-dropdown[open] > .dropdown-menu { display: block; }
+.theme-dropdown .dropdown-item { cursor: pointer; }
+.theme-dropdown .dropdown-item[aria-pressed="true"] { font-weight: 700; color: var(--site-link) !important; }
+.theme-dropdown .dropdown-item:hover { text-decoration: underline; }
+
+.home-section { padding-block: 3.6rem; }
+.home-section.wg-about {
+  height: auto;
+  margin-bottom: 0;
+  padding-block: 3.6rem;
+}
+.wg-about .container { margin-bottom: 0; }
+
+.portrait-title h1 {
+  margin: 1rem 0 .42rem;
+  font-size: 1.76rem;
+  font-weight: 350;
+  line-height: 1.2;
+}
+.portrait-title p { margin: 0 0 .24rem; color: var(--site-muted); font-size: .88rem; }
+.portrait-title a { color: var(--site-link); }
+#profile .network-icon { align-items: center; gap: .15rem .68rem; margin-top: 1rem; }
+#profile .network-icon li { margin: 0; }
+.network-icon a {
+  display: inline-flex;
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.44rem;
+  line-height: 1;
+}
+.network-icon .cv-mark { font-size: .89rem; font-weight: 700; letter-spacing: -.02em; }
+
+.biography { font-size: .95rem; line-height: 1.64; }
+.biography h2 { margin: 0 0 .55rem; font-size: 1.28rem; font-weight: 650; }
+.biography .interests-heading { margin-top: 1.2rem; }
+.biography a:hover { text-decoration: underline; }
+.biography .ul-interests { margin: 0; padding-inline-start: 1.17rem; }
+.biography .ul-interests li { padding-inline-start: .15rem; font-size: inherit; }
+
+.section-heading h2 { margin: 0; font-size: clamp(1.7rem, 3.15vw, 2.18rem); font-weight: 350; }
+.project-entry { font-size: .93rem; line-height: 1.6; }
+.project-entry + .project-entry { margin-top: 1.65rem; padding-top: 1.5rem; border-top: 1px solid var(--site-rule); }
+.project-entry h3, .academic-list h3 { margin: 0 0 .15rem; font-size: 1.08rem; font-weight: 650; line-height: 1.35; }
+.project-subtitle { display: block; margin-top: .12rem; font-size: .9em; font-weight: 500; }
+.project-entry .entry-meta { margin-bottom: .52rem; color: var(--site-muted); font-size: .81rem; }
+.project-entry p { margin-bottom: .52rem; }
+.project-entry p:last-child { margin-bottom: 0; }
+.project-details { margin: .2rem 0 0; font-size: .85rem; }
+.project-details summary { cursor: pointer; color: var(--site-link); }
+.project-details summary:hover { text-decoration: underline; }
+.project-details ul { margin: .35rem 0 0; padding-inline-start: 1.15rem; }
+.project-details li + li { margin-top: .28rem; }
+
+.academic-list { margin: 0; padding: 0; list-style: none; }
+.academic-list li { display: flex; gap: .7rem; align-items: baseline; }
+.academic-list li + li { margin-top: .92rem; }
+.academic-list .icon { flex: 0 0 1.2rem; text-align: center; color: var(--site-muted); }
+.academic-list p { color: var(--site-muted); font-size: .86rem; line-height: 1.5; }
+.experience-row { margin-top: 2.45rem; }
+
+.page-footer { border-top: 1px solid var(--site-rule); }
+.footer-content {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding-block: 1.3rem;
+  font-size: .76rem;
+  color: var(--site-muted);
+}
+.footer-content p { margin: 0; }
+
+@media (min-width: 992px) {
+  .home-section.wg-about { min-height: min(31rem, calc(100svh - 70px)); }
+}
+
+@media (max-width: 991.98px) {
+  .home-section { padding-block: 2.8rem; }
+  .home-section.wg-about { padding-block: 2rem 2.8rem; }
+  .biography { max-width: 40rem; margin-inline: auto; }
+  .section-heading { margin-bottom: 1.2rem; }
+  #profile { padding-top: 0; }
+
+  html:not(.has-js) .navbar { height: auto; min-height: 50px; }
+  html:not(.has-js) .navbar-collapse { position: static; }
+  html:not(.has-js) #navbar-main .main-menu-item .nav-item { padding-block: .15rem !important; }
+  .has-js .navbar .container-xl { flex-wrap: nowrap; }
+  .has-js .navbar-brand { position: absolute; left: 50%; transform: translateX(-50%); }
+  .has-js .navbar-collapse:not(.show) { display: none; }
+  .has-js .navbar-collapse.show { box-shadow: 0 .18rem .28rem #0002; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

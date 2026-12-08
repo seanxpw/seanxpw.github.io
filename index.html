@@ -3,45 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal Homepage Test</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, sans-serif;
-      color: #142d47;
-      background: #f4f7fa;
-    }
-    body {
-      margin: 0;
-      display: grid;
-      min-height: 100vh;
-      place-items: center;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(38rem, calc(100% - 2rem));
-      padding: clamp(1.5rem, 6vw, 3.5rem);
-      border: 1px solid #dce5ee;
-      border-top: 4px solid #21609a;
-      border-radius: 0.75rem;
-      background: #fff;
-    }
-    h1 {
-      margin: 0 0 0.65rem;
-      font-size: clamp(1.75rem, 5vw, 2.75rem);
-      line-height: 1.15;
-    }
-    p {
-      margin: 0;
-      color: #456078;
-      line-height: 1.6;
-    }
-  </style>
+  <!-- 编辑区 · 浏览器标题和分享描述 -->
+  <meta name="description" content="Xiaopei Wang, a first-year Ph.D. student in Computer Science at UC Riverside. Research in hardware-aware algorithm design and parallel computing.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Xiaopei Wang">
+  <meta property="og:description" content="First-year Computer Science Ph.D. student at UC Riverside.">
+  <meta property="og:url" content="https://seanxpw.github.io/">
+  <meta property="og:image" content="https://seanxpw.github.io/assets/xiaopei-wang.jpg">
+  <meta property="og:image:alt" content="Portrait of Xiaopei Wang">
+  <link rel="canonical" href="https://seanxpw.github.io/">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/gravelle-theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <title>Xiaopei Wang</title>
 </head>
-<body>
-  <main>
-    <h1>Hello from UCR</h1>
-    <p>This is a test page for my personal homepage.</p>
+<body id="top" class="page-wrapper">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <nav class="navbar navbar-expand-lg navbar-light" id="navbar-main" aria-label="Main navigation">
+      <div class="container-xl">
+        <button class="navbar-toggler" type="button" aria-label="Toggle navigation" aria-controls="navbar-content" aria-expanded="false" hidden>
+          <span class="icon icon-bars" aria-hidden="true"></span>
+        </button>
+        <!-- 编辑区 · 顶部名字和导航 -->
+        <a class="navbar-brand" href="#top">Xiaopei Wang</a>
+        <div class="navbar-collapse main-menu-item" id="navbar-content">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#about">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+            <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          </ul>
+        </div>
+        <ul class="nav-icons navbar-nav flex-row ml-auto">
+          <li class="nav-item d-none d-lg-inline-flex">
+            <a class="nav-link" href="https://github.com/seanxpw" aria-label="GitHub" title="GitHub"><span class="icon icon-github" aria-hidden="true"></span></a>
+          </li>
+          <li class="nav-item">
+            <details class="theme-dropdown" hidden>
+              <summary class="nav-link" aria-label="Display preferences" title="Display preferences">
+                <span class="icon icon-moon" aria-hidden="true"></span>
+              </summary>
+              <div class="dropdown-menu">
+                <button class="dropdown-item" type="button" data-theme="light">Light</button>
+                <button class="dropdown-item" type="button" data-theme="dark">Dark</button>
+                <button class="dropdown-item" type="button" data-theme="auto">Automatic</button>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-body" id="main" tabindex="-1">
+    <section class="home-section wg-about" id="about" aria-labelledby="profile-name">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-12 col-lg-4">
+            <!-- 编辑区 · 左栏个人资料和链接 -->
+            <div id="profile">
+              <img class="avatar avatar-circle" src="assets/xiaopei-wang.jpg" alt="Portrait of Xiaopei Wang" width="270" height="270" fetchpriority="high">
+              <div class="portrait-title">
+                <h1 id="profile-name">Xiaopei Wang</h1>
+                <p>First-year Ph.D. student in Computer Science</p>
+                <p><a href="https://www.ucr.edu/">University of California, Riverside</a></p>
+              </div>
+              <ul class="network-icon" aria-label="Contact and profiles">
+                <li><a href="mailto:xpwang513@gmail.com" aria-label="Email" title="Email"><span class="icon icon-envelope" aria-hidden="true"></span></a></li>
+                <li><a href="https://github.com/seanxpw" aria-label="GitHub" title="GitHub"><span class="icon icon-github" aria-hidden="true"></span></a></li>
+                <li><a href="https://linkedin.com/in/xiaopeiwang/" aria-label="LinkedIn" title="LinkedIn"><span class="icon icon-linkedin" aria-hidden="true"></span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7 offset-lg-1">
+            <div class="article-style biography">
+              <!-- 编辑区 · About me 学术简介 -->
+              <h2>About me</h2>
+              <p>I am a first-year Ph.D. student in Computer Science at the University of California, Riverside, advised by <a href="https://www.cs.ucr.edu/~ygu/">Yan Gu</a> and <a href="https://www.cs.ucr.edu/~yihans/">Yihan Sun</a>.</p>
+              <p>I design and adapt algorithms to run faster on modern hardware. My current work focuses on parallel algorithms and their performance on multicore CPUs.</p>
+              <!-- 编辑区 · Research interests 研究方向 -->
+              <h2 class="interests-heading" id="research">Research interests</h2>
+              <ul class="ul-interests">
+                <li>Hardware-aware algorithm design</li>
+                <li>Parallel algorithms and SIMD vectorization</li>
+                <li>Cache locality, NUMA, and multicore scheduling</li>
+                <li>Operating systems and performance engineering</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 编辑区 · Education 教育经历（每个 li 对应一项学历） -->
+    <section class="home-section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="row">
+          <div class="section-heading col-12 col-lg-4">
+            <h2 id="education-title">Education</h2>
+          </div>
+          <div class="col-12 col-lg-8">
+            <ul class="academic-list">
+              <li>
+                <span class="icon icon-graduation" aria-hidden="true"></span>
+                <div><h3>Ph.D. in Computer Science</h3><p>University of California, Riverside · Current</p></div>
+              </li>
+              <li>
+                <span class="icon icon-graduation" aria-hidden="true"></span>
+                <div><h3>Master’s in Computer Engineering</h3><p>University of California, Riverside · 2024–2026</p></div>
+              </li>
+              <li>
+                <span class="icon icon-graduation" aria-hidden="true"></span>
+                <div><h3>Bachelor’s in Software Engineering</h3><p>University of Electronic Science and Technology of China · 2020–2024</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- 编辑区 · Experience 工作经历 -->
+        <div class="row experience-row">
+          <div class="section-heading col-12 col-lg-4">
+            <h2 id="experience-title">Experience</h2>
+          </div>
+          <div class="col-12 col-lg-8">
+            <article class="project-entry" aria-labelledby="daoyin-title">
+              <h3 id="daoyin-title">Embedded Systems Software Engineer</h3>
+              <p class="entry-meta">Daoyin Tech · Chengdu, China · Jul – Sep 2024</p>
+              <p>Deployed a quantized YOLOv8n model with TensorRT on Jetson Nano, reducing end-to-end detection latency from 1.00 s to 673 ms while preserving accuracy.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- 编辑区 · 页脚邮箱 -->
+  <footer class="page-footer" id="contact">
+    <div class="container footer-content">
+      <p><a href="mailto:xpwang513@gmail.com">xpwang513@gmail.com</a></p>
+      <p>Theme by <a href="https://github.com/simongravelle/simongravelle.github.io">Simon Gravelle</a> · <a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
+    </div>
+  </footer>
 </body>
 </html>
